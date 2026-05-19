@@ -1,157 +1,165 @@
-# 📋 RAT — Registro de Actividades de Tratamiento
-## OMNISALUD S.A. | Ley 21.719 Chile
-
-> **Clasificación:** `CONFIDENCIAL`  
-> **Autor:** Gonzalo Vega Batyi — Abogado GRC / Ciberseguridad / Protección de Datos  
-> **Norma aplicable:** Ley 21.719 (Protección de Datos Personales — Chile)  
-> **Dataset auditado:** `omnisalud_clientes.csv` — 20.000 registros  
-> **Fecha:** 19 de mayo de 2026  
+> **AVISO:** Dataset y organizacion ficticios. Ejercicio de laboratorio academico.
+> Ver [DISCLAIMER.md](./DISCLAIMER.md) para informacion completa.
 
 ---
 
-## ⚠️ INDICADORES CRÍTICOS
+# RAT — Registro de Actividades de Tratamiento
+## OMNISALUD S.A. | Ley 21.719 Chile
+
+**Clasificacion:** CONFIDENCIAL — Uso exclusivo del Directorio  
+**Autor:** Gonzalo Vega Batyi — Abogado GRC / Ciberseguridad / Proteccion de Datos  
+**Norma aplicable:** Ley 21.719 (Proteccion de Datos Personales — Chile)  
+**Dataset auditado:** omnisalud_clientes.csv — 20.000 registros (datos ficticios de laboratorio)  
+**Fecha:** 19 de mayo de 2026  
+
+---
+
+## 1. INDICADORES CRITICOS
 
 | Indicador | Valor | Estado |
 |-----------|-------|--------|
-| Total registros auditados | 20.000 | 🔵 Revisado |
-| Sin consentimiento válido | 16.046 (80.23%) | 🔴 CRÍTICO |
-| Doble infracción (salud + patrimonial) | 16.046 | 🔴 CRÍTICO |
-| Datos sensibles (Patología Crónica) | Todos los registros | 🟠 ALTO |
-| Exposición máxima estimada | 20.000 UTM (Art. 48) | ☠️ MÁXIMO |
+| Total registros auditados | 20.000 | Revisado |
+| Sin consentimiento valido | 16.046 (80.23%) | CRITICO |
+| Doble infraccion (salud + patrimonial) | 16.046 (80.23%) | CRITICO |
+| Datos sensibles (Patologia Cronica) | Todos los registros | ALTO |
+| Exposicion maxima estimada | 20.000 UTM (Art. 48) | MAXIMO |
 
 ---
 
-## 1. IDENTIFICACIÓN DEL RESPONSABLE
+## 2. IDENTIFICACION DEL RESPONSABLE
 
-**OMNISALUD S.A.** es el responsable del tratamiento de datos personales de sus pacientes. La naturaleza del tratamiento es la prestación de servicios de salud, lo que implica el manejo de información sensible y confidencial bajo los estándares establecidos por la **Ley 21.719**.
+**OMNISALUD S.A.** es el responsable del tratamiento de datos personales de sus
+pacientes. La naturaleza del tratamiento es la prestacion de servicios de salud,
+lo que implica el manejo de informacion de caracter sensible y confidencial,
+sujeta a los estandares establecidos por la **Ley 21.719**.
 
 ---
 
-## 2. CATEGORÍAS DE DATOS Y TITULARES
+## 3. CATEGORIAS DE DATOS Y TITULARES
 
-Los registros procesados contienen las siguientes categorías de datos:
-
-| Campo | Tipo | Clasificación Ley 21.719 |
+| Campo | Tipo | Clasificacion Ley 21.719 |
 |-------|------|--------------------------|
-| `Nombre_Completo` | Identificativo | Dato Personal |
-| `ID_Interno` | Identificativo | Dato Personal |
-| `Fecha_Nacimiento` | Identificativo | Dato Personal |
-| `Patologia_Cronica` | Salud | **Dato Sensible (Art. 13)** |
-| `Consentimiento_Firmado` | Control | Base de Licitud (Art. 15) |
-| `Tiene_Cuenta_Corriente` | Patrimonial | Dato Personal |
-| `Estado_Moroso` | Patrimonial | **Riesgo de Cruce Ilícito** |
-| `Situacion_Habitacional` | Patrimonial | Dato Personal |
+| Nombre_Completo | Identificativo | Dato Personal |
+| ID_Interno | Identificativo | Dato Personal |
+| Fecha_Nacimiento | Identificativo | Dato Personal |
+| Patologia_Cronica | Salud | Dato Sensible (Art. 13) |
+| Consentimiento_Firmado | Control | Base de Licitud (Art. 15) |
+| Tiene_Cuenta_Corriente | Patrimonial | Dato Personal |
+| Estado_Moroso | Patrimonial | Riesgo de Cruce Ilicito |
+| Situacion_Habitacional | Patrimonial | Dato Personal |
 
-> 🚨 **Agravante detectado:** La combinación de datos de salud (`Patologia_Cronica`) con datos patrimoniales (`Estado_Moroso`, `Tiene_Cuenta_Corriente`) constituye una **doble infracción** a la Ley 21.719.
+**Agravante detectado:** La combinacion de datos de salud (Patologia_Cronica)
+con datos patrimoniales (Estado_Moroso, Tiene_Cuenta_Corriente) constituye una
+**doble infraccion** a la Ley 21.719.
 
 ---
 
-## 3. BASE DE LICITUD — HALLAZGO CRÍTICO
+## 4. BASE DE LICITUD — HALLAZGO CRITICO
 
 ### Art. 13 — Datos Sensibles de Salud (ALTO RIESGO)
 
-El **Art. 13** de la Ley 21.719 clasifica el tratamiento de datos de salud como **ALTO RIESGO** por:
+El **Art. 13** de la Ley 21.719 clasifica el tratamiento de datos de salud
+como **ALTO RIESGO** dado que:
 
-- La información de salud es altamente sensible e impacta la vida personal y profesional de los pacientes.
-- El acceso no autorizado puede generar daños **irreparables**.
-- Se requieren medidas de seguridad y protección adicionales.
+- La informacion de salud es altamente sensible e impacta la vida personal y
+  profesional de los pacientes.
+- El acceso no autorizado puede generar danos irreparables.
+- Se requieren medidas de seguridad y proteccion adicionales.
 
-### Art. 15 — Licitud del Tratamiento (PRESUNCIÓN DE ILEGALIDAD)
+### Art. 15 — Licitud del Tratamiento (PRESUNCION DE ILEGALIDAD)
 
-El **Art. 15** establece que el tratamiento de datos personales es **ilegal** sin consentimiento válido del titular.
+El **Art. 15** establece que el tratamiento de datos personales es **ilegal**
+sin consentimiento valido del titular.
+
+**Evidencia forense — omnisalud_clientes.csv:**
 
 ```
-📊 EVIDENCIA FORENSE:
-   ├── Total registros: 20.000
-   ├── Sin consentimiento válido: 16.046
-   └── Tasa de ilegalidad presunta: 80.23%
+Total de registros auditados:      20.000
+Sin consentimiento valido:         16.046
+Tasa de ilegalidad presunta:       80.23%
 ```
 
-> **Conclusión jurídica:** OMNISALUD S.A. opera bajo una **presunción de ilegalidad** en el tratamiento del 80.23% de su base de datos de pacientes.
+**Conclusion juridica:** OMNISALUD S.A. opera bajo una **presuncion de ilegalidad**
+en el tratamiento del 80.23% de su base de datos de pacientes.
 
 ---
 
-## 4. EVALUACIÓN DE RIESGO Y SANCIÓN
+## 5. TABLA DE RIESGOS
 
-### Tabla de Riesgos
+| N | Riesgo Identificado | Articulo | Probabilidad | Impacto | Nivel | UTM |
+|---|---------------------|----------|:---:|:---:|:---:|:---:|
+| 1 | Tratamiento de datos de salud sin consentimiento valido | Art. 13 + Art. 15 | Muy Alta | Critico | CRITICO | 20.000 |
+| 2 | Cruce ilicito: datos de salud con datos patrimoniales | Art. 13 + Art. 15 | Muy Alta | Mayor | CRITICO | 20.000 |
+| 3 | Ausencia de EIPD previa al tratamiento de datos sensibles | Art. 35 | Alta | Mayor | ALTO | 10.000 |
+| 4 | Sin designacion de DPO formal | Art. 49 | Alta | Moderado | ALTO | 5.000 |
+| 5 | Morosos vinculados a registros de salud sensibles | Art. 13 + Art. 15 | Alta | Mayor | ALTO | 10.000 |
+| 6 | Transferencia de datos sin base de licitud | Art. 15 + Art. 16 | Media | Critico | ALTO | 15.000 |
 
-| # | Riesgo | Artículo Infringido | Probabilidad | Impacto | Nivel | Sanción Est. (UTM) |
-|---|--------|---------------------|:---:|:---:|:---:|:---:|
-| 1 | Tratamiento sin consentimiento de datos de salud | Art. 13 + Art. 15 | Muy Alta | Crítico | 🔴 CRÍTICO | 20.000 |
-| 2 | Cruce ilícito: datos salud + patrimoniales | Art. 13 + Art. 15 | Muy Alta | Mayor | 🔴 CRÍTICO | 20.000 |
-| 3 | Ausencia de EIPD previa al tratamiento | Art. 35 | Alta | Mayor | 🔴 ALTO | 10.000 |
-| 4 | Sin designación de DPO formal | Art. 49 | Alta | Moderado | 🟠 ALTO | 5.000 |
-| 5 | Morosos vinculados a datos de salud | Art. 13 + Art. 15 | Alta | Mayor | 🔴 ALTO | 10.000 |
-| 6 | Transferencia de datos sin consentimiento | Art. 15 + Art. 16 | Media | Crítico | 🟠 ALTO | 15.000 |
-
-### Exposición Legal Máxima
-
-> ☠️ **RIESGO CRÍTICO:** La exposición máxima estimada ante la **Agencia de Protección de Datos Personales (APDP)** asciende a **20.000 UTM** por infracción grave (Art. 48, Ley 21.719). El impacto reputacional podría comprometer la viabilidad operacional de OMNISALUD S.A.
+**EXPOSICION LEGAL MAXIMA:** La Agencia de Proteccion de Datos Personales (APDP)
+puede imponer multas de hasta **20.000 UTM** por infraccion grave (Art. 48, Ley 21.719).
 
 ---
 
-## 5. PLAN DE REMEDIACIÓN INMEDIATA
+## 6. PLAN DE REMEDIACION INMEDIATA
 
-### ⏱️ Plazo Inmediato — 15 días
+### Plazo Inmediato — 0 a 15 dias
 
-- [ ] Suspender el tratamiento de datos sin base de licitud válida
-- [ ] Designar un **Delegado de Protección de Datos (DPO)** formal
-- [ ] Notificar al Directorio y Gerencia General sobre la situación de riesgo
-- [ ] Iniciar consulta legal urgente con firma especializada
+- Suspender el tratamiento de datos sin base de licitud valida.
+- Designar un Delegado de Proteccion de Datos (DPO) formalmente.
+- Notificar al Directorio y Gerencia General sobre la situacion de riesgo.
+- Iniciar consulta legal urgente con firma especializada en Ley 21.719.
 
-### 📅 Plazo Corto — 30 días
+### Plazo Corto — 16 a 30 dias
 
-- [ ] Obtener consentimiento válido de los 16.046 titulares afectados
-- [ ] Separar físicamente los datos de salud de los datos patrimoniales
-- [ ] Implementar cifrado de datos sensibles en base de datos
-- [ ] Auditoría de accesos al sistema (quién accedió a los datos y cuándo)
+- Obtener consentimiento valido de los 16.046 titulares afectados.
+- Separar fisicamente los datos de salud de los datos patrimoniales.
+- Implementar cifrado de datos sensibles en la base de datos.
+- Auditoria de accesos: identificar quien accedio a los datos y cuando.
 
-### 🔧 Plazo Medio — 60 días
+### Plazo Medio — 31 a 60 dias
 
-- [ ] Implementar sistema de gestión de consentimientos (Consent Management)
-- [ ] Capacitar al 100% del personal en Ley 21.719
-- [ ] Crear e implementar política de privacidad y protección de datos
-- [ ] Establecer procedimiento de respuesta ante brechas de seguridad
+- Implementar sistema de gestion de consentimientos (Consent Management).
+- Capacitar al 100% del personal en la Ley 21.719.
+- Crear e implementar politica de privacidad y proteccion de datos.
+- Establecer procedimiento formal de respuesta ante brechas de seguridad.
 
-### ✅ Plazo Largo — 90 días
+### Plazo Largo — 61 a 90 dias
 
-- [ ] Realizar **EIPD completa** (Evaluación de Impacto en Protección de Datos)
-- [ ] Auditoría interna de cumplimiento Ley 21.719
-- [ ] Certificación del sistema de gestión de privacidad
-- [ ] Presentación de informe de cumplimiento ante la APDP
-
----
-
-## 6. ESTÁNDARES APDP EXIGIDOS
-
-Para evitar multas de hasta **20.000 UTM**, la APDP exige:
-
-| Estándar | Estado Actual | Acción Requerida |
-|----------|:---:|---|
-| Consentimiento válido documentado | ❌ INCUMPLE | Obtener consentimiento de 16.046 titulares |
-| Medidas de seguridad técnica | ❌ Desconocido | Implementar cifrado y control de accesos |
-| Registro de tratamiento (RAT) | ⚠️ ESTE DOCUMENTO | Formalizar y mantener actualizado |
-| Designación de DPO | ❌ INCUMPLE | Designar formalmente |
-| EIPD para datos sensibles | ❌ INCUMPLE | Ejecutar evaluación completa |
-| Procedimiento de brechas | ❌ Desconocido | Crear protocolo formal |
+- Realizar la EIPD completa (Evaluacion de Impacto en Proteccion de Datos).
+- Auditoria interna de cumplimiento de la Ley 21.719.
+- Certificacion del sistema de gestion de privacidad.
+- Presentar informe de cumplimiento ante la APDP.
 
 ---
 
-## 7. DECLARACIÓN DE URGENCIA
+## 7. ESTANDARES APDP EXIGIDOS
 
-> **SE EXIGE AL DIRECTORIO Y GERENCIA GENERAL:**  
-> Adoptar las medidas de remediación dentro de los plazos establecidos.  
-> La **inacción** constituirá **agravante** en el procedimiento sancionatorio ante la APDP.
+| Estandar Exigido | Estado Actual | Accion Requerida |
+|------------------|:---:|---|
+| Consentimiento valido documentado | INCUMPLE | Obtener consent. de 16.046 titulares |
+| Medidas de seguridad tecnica | Desconocido | Implementar cifrado y control de accesos |
+| Registro de tratamiento (RAT) | ESTE DOC. | Formalizar y mantener actualizado |
+| Designacion de DPO | INCUMPLE | Designar formalmente |
+| EIPD para datos sensibles | INCUMPLE | Ejecutar evaluacion completa |
+| Protocolo de brechas de seguridad | Desconocido | Crear procedimiento formal |
 
 ---
 
-## 📎 Documentos Relacionados
+## 8. DECLARACION DE URGENCIA
 
-- [`EIPD_OMNISALUD.docx`](./EIPD_OMNISALUD.docx) — Evaluación de Impacto completa
-- [`omnisalud_clientes.csv`](../INGESTA_ANTECEDENTES/omnisalud_clientes.csv) — Dataset auditado
-- [`brain_multiagente_21719.py`](../agente%20langgraph/brain_multiagente_21719.py) — Motor LangGraph de auditoría
+Se exige al Directorio y a la Gerencia General adoptar las medidas de remediacion
+detalladas en la Seccion 6 dentro de los plazos establecidos.
+La inaccion constituira agravante en el procedimiento sancionatorio ante la APDP.
+
+---
+
+## Documentos Relacionados
+
+- [DISCLAIMER.md](./DISCLAIMER.md) — Declaracion de laboratorio y datos ficticios
+- [EIPD_OMNISALUD.docx](./EIPD_OMNISALUD.docx) — Evaluacion de Impacto completa
+- [RAT_OMNISALUD_FINAL.txt](./RAT_OMNISALUD_FINAL.txt) — Version de texto del RAT
 
 ---
 
 *Generado por el sistema multi-agente LangGraph + Groq (llama-3.3-70b-versatile)*  
-*© 2026 Gonzalo Vega Batyi — GRC / Ciberseguridad / Protección de Datos*
+*Gonzalo Vega Batyi — GRC / Ciberseguridad / Proteccion de Datos — Chile 2026*
