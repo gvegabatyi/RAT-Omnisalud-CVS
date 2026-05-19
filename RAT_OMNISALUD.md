@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 > **AVISO:** Dataset y organizacion ficticios. Ejercicio de laboratorio academico.
 > Ver [DISCLAIMER.md](./DISCLAIMER.md) para informacion completa.
 
@@ -163,3 +164,11 @@ La inaccion constituira agravante en el procedimiento sancionatorio ante la APDP
 
 *Generado por el sistema multi-agente LangGraph + Groq (llama-3.3-70b-versatile)*  
 *Gonzalo Vega Batyi — GRC / Ciberseguridad / Proteccion de Datos — Chile 2026*
+=======
+# 📋 RAT — Registro de Actividades de Tratamiento
+## OMNISALUD S.A. | Ley 21.719 Chile
+
+
+---
+
+>>>>>>> a3bf1fb3934c67b9c7c6240232c999ba73ff27d0
